@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b2a7a">
+<title>أثر | المفقودات والمعثورات المدرسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2a7a;--bg:#f1effb;--card:#fff;--lav:#e4def7;--pur:#6c4fc4;--teal:#2fa598;--tealbg:#d9f1ee;--mut:#6f6a8c;--line:#ddd8f0;--me:#6c4fc4;--them:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e6defc;--bg:#17132b;--card:#221c3d;--lav:#33295a;--pur:#a58cf2;--teal:#4cc4b5;--tealbg:#16413f;--mut:#a9a2c9;--line:#372e5e;--them:#2b2350}}
+*{box-sizing:border-box;margin:0;font-family:'Alexandria',Tahoma,'Segoe UI',sans-serif}
+html,body{height:100%;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit;color:inherit}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.blob{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 105% -5%,var(--lav) 0 28%,transparent 29%),radial-gradient(circle at -10% 105%,var(--tealbg) 0 22%,transparent 23%)}
+main{flex:1;overflow-y:auto;padding:18px 16px 12px;position:relative}
+h1{font-weight:900;font-size:1.6rem;line-height:1.3}h2{font-weight:700;font-size:1.1rem;margin:16px 0 8px}
+p.s{color:var(--mut);font-size:.85rem;line-height:1.7}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;border:1px solid var(--line)}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--pur);color:#fff;width:100%}
+.btn.t{background:var(--teal)}.btn.o{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}.btn.sm{width:auto;padding:8px 14px;font-size:.85rem}
+.btn.g{background:#fff;color:#333;border:1.5px solid var(--line);margin-bottom:8px}.btn.ap{background:#111;color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,nav button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+label{display:block;font-weight:500;font-size:.85rem;margin:12px 0 5px}
+input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.item{display:flex;gap:12px;align-items:center}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--lav);display:grid;place-items:center;font-size:1.5rem;flex:none}
+.tag{display:inline-block;font-size:.72rem;padding:3px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal);font-weight:700}
+.tag.l{background:var(--lav);color:var(--pur)}.tag.d{background:var(--teal);color:#fff}
+.seg{display:flex;background:var(--lav);border-radius:14px;padding:4px;margin:10px 0}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:700;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink)}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:9px 0 8px;cursor:pointer;color:var(--mut);font-size:.72rem;font-weight:500}
+nav button b{display:block;font-size:1.3rem;font-weight:400}nav button.on{color:var(--pur);font-weight:700}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qa button{border:0;border-radius:18px;padding:16px 10px;text-align:right;cursor:pointer;font-weight:700;line-height:1.5}
+.hero{background:var(--ink);color:var(--bg);border-radius:22px;padding:18px;margin-bottom:12px}.hero p{opacity:.85;font-size:.85rem;margin-top:4px}
+.chat{display:flex;flex-direction:column;height:100%}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:6px 0}
+.m{max-width:78%;padding:9px 12px;border-radius:16px;font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}
+.m.me{align-self:flex-start;background:var(--me);color:#fff;border-bottom-right-radius:4px}
+.m.them{align-self:flex-end;background:var(--them);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;flex:none}
+.chips button{flex:none;border:1.5px solid var(--teal);background:var(--card);color:var(--teal);border-radius:99px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer}
+.send{display:flex;gap:8px;flex:none}.send input{flex:1}.send .btn{width:auto}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:.9rem;line-height:1.8}
+.logo{font-weight:900;font-size:2.6rem;letter-spacing:-1px}
+.pin{width:72px;height:72px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:var(--pur);display:grid;place-items:center;margin:10px 0 18px}
+.pin i{width:26px;height:26px;border-radius:50%;background:var(--bg);transform:rotate(45deg)}
+.score{font-size:.75rem;color:var(--teal);font-weight:700}.err{color:#d6455d;font-size:.85rem;min-height:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<div id="app"><div class="blob"></div><main id="main"><div class="empty">جاري التحميل...</div></main><nav id="nav" hidden></nav></div>
+<datalist id="dt"><option>حقيبة</option><option>قارورة ماء</option><option>مقلمة</option><option>سترة</option><option>مفاتيح</option><option>سماعات</option><option>دفتر</option><option>كتاب</option><option>ساعة</option></datalist>
+<datalist id="dp"><option>الساحة</option><option>الفصل</option><option>المقصف</option><option>الإدارة</option><option>المصلى</option><option>المكتبة</option></datalist>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,OAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,collection,query,where,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCxnZVchKPc-GagH2TZ6NmjlfI0GnX4_s4",
+  authDomain: "athar-d489a.firebaseapp.com",
+  projectId: "athar-d489a",
+  storageBucket: "athar-d489a.firebasestorage.app",
+  messagingSenderId: "397251506925",
+  appId: "1:397251506925:web:f7644acbfb391cfe3992e4"
+};
+const ENABLE_APPLE = false;
+
+const PLACES=['الساحة','الفصل','المقصف','الإدارة','المصلى','المكتبة'];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let auth,db,uid=null,me=null,R=[],C=[],M=[],unsubs=[],unsubM=null;
+let ui={tab:'home',mode:'lost',peer:null,state:'load',err:''};
+
+function nz(s){return String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim().replace(/\s+/g,' ')}
+const STOP=new Set(['في','من','على','مع','عن','الى','او','و','ذات','فيه','فيها','عليه','عليها','لون','شكل','مكتوب','هذا','هذه']);
+function toks(s){return nz(s).split(/[^\u0621-\u064Aa-z0-9]+/).map(w=>{w=w.replace(/^ال/,'');if(w.length>4)w=w.replace(/(ات|ين|ون)$/,'');return w}).filter(w=>w.length>1&&!STOP.has(w))}
+function share(a,b){const B=toks(b);return toks(a).filter(w=>B.some(x=>x===w||(w.length>3&&x.length>3&&(x.includes(w)||w.includes(x))))).length}
+function score(a,b){const t=share(a.type,b.type)?50:0,c=share(a.color,b.color)?20:0;const d=Math.min(30,share([a.type,a.color,a.desc].join(' '),[b.type,b.color,b.desc].join(' '))*10);return Math.min(100,t+c+d)+(t&&nz(a.place)===nz(b.place)?5:0)}
+const ms=r=>r.ts&&r.ts.toMillis?r.ts.toMillis():Date.now();
+const mine=()=>R.filter(r=>r.uid===uid).sort((a,b)=>ms(b)-ms(a));
+const others=()=>R.filter(r=>r.uid!==uid&&r.status==='open').sort((a,b)=>ms(b)-ms(a));
+function matches(r){const k=r.kind==='lost'?'found':'lost';return others().filter(x=>x.kind===k).map(x=>({x,s:score(r,x)})).filter(m=>m.s>=45).sort((a,b)=>b.s-a.s)}
+const cidOf=p=>[uid,p].sort().join('_');
+const chatOf=p=>C.find(c=>c.id===cidOf(p));
+
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey==="PASTE_HERE"){ui.state='cfg';render()}
+else{
+  const app=initializeApp(firebaseConfig);auth=getAuth(app);auth.languageCode='ar';db=getFirestore(app);
+  onAuthStateChanged(auth,async u=>{
+    unsubs.forEach(f=>f());unsubs=[];R=[];C=[];me=null;uid=null;
+    if(!u){ui.state='login';render();return}
+    uid=u.uid;
+    try{const s=await getDoc(doc(db,'users',uid));
+      if(!s.exists()){ui.state='setup';render();return}
+      me=s.data();startSubs()}catch(e){ui.err='تعذر الاتصال بالبيانات';ui.state='login';render()}
+  });
+}
+function startSubs(){ui.state='ok';
+  unsubs.push(onSnapshot(query(collection(db,'reports'),where('schoolKey','==',me.schoolKey)),s=>{R=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{ui.err='تعذر تحديث البلاغات';render()}));
+  unsubs.push(onSnapshot(query(collection(db,'chats'),where('members','array-contains',uid)),s=>{C=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{ui.err='تعذر تحديث المحادثات';render()}));
+  render()}
+async function loginWith(kind){ui.err='';
+  try{await signInWithPopup(auth,kind==='apple'?new OAuthProvider('apple.com'):new GoogleAuthProvider())}
+  catch(e){if(e.code!=='auth/popup-closed-by-user'){ui.err='تعذر تسجيل الدخول ('+(e.code||'خطأ')+')';render()}}}
+function openChat(p){ui.peer=p;if(unsubM)unsubM();M=[];
+  unsubM=onSnapshot(query(collection(db,'chats',cidOf(p),'messages'),orderBy('ts')),s=>{M=s.docs.map(d=>d.data());render()},()=>{});render()}
+async function send(p,text,extra){
+  const cid=cidOf(p);
+  const base={members:[uid,p].sort(),updated:serverTimestamp(),last:text};
+  if(extra.names)base.names=extra.names;if(extra.rids)base.rids=extra.rids;
+  try{await setDoc(doc(db,'chats',cid),base,{merge:true});
+    await addDoc(collection(db,'chats',cid,'messages'),{from:uid,text,ts:serverTimestamp()})}
+  catch(e){ui.err='تعذر إرسال الرسالة';render()}}
+
+function itemRow(r,extra=''){return`<div class="card item"><div class="ico">${r.kind==='found'?'🙌':'😟'}</div><div style="flex:1;min-width:0"><b>${esc(r.type)}</b> <span class="tag ${r.kind==='found'?'':'l'}">${r.kind==='found'?'معثور':'مفقود'}</span><p class="s">${esc(r.color)} · ${esc(r.desc)}</p><p class="s">📍 ${esc(r.place)} · ${esc(r.nick)}</p>${extra}</div></div>`}
+function render(){
+  const keep={},fo=document.activeElement&&document.activeElement.id;document.querySelectorAll('input[id],textarea[id]').forEach(e=>keep[e.id]=e.value);
+  const m=$('#main'),nav=$('#nav');m.style.padding='';nav.hidden=true;
+  const logo='<div class="pin"><i></i></div><div class="logo">أثــر</div>';
+  if(ui.state==='load'){m.innerHTML='<div class="empty">جاري التحميل...</div>';return}
+  if(ui.state==='cfg'){m.innerHTML=logo+'<p class="s" style="margin-top:10px;line-height:1.9">باقي تلصقين إعدادات Firebase داخل ملف index.html.</p>';return}
+  if(ui.state==='login'){m.innerHTML=logo+`<p class="s" style="margin:6px 0 20px">منصة رقمية لتنظيم المفقودات والمعثورات المدرسية</p><button class="btn g" data-a="login" data-v="google">الدخول بحساب Google</button>${ENABLE_APPLE?'<button class="btn ap" data-a="login" data-v="apple">الدخول بحساب Apple</button>':''}<p class="err">${esc(ui.err)}</p>`;return}
+  if(ui.state==='setup'){m.innerHTML=logo+`<p class="s" style="margin:6px 0 14px">أهلاً! باقي تحددين اسمك المستعار ومدرستك.</p>
+<label for="nick">الاسم المستعار</label><input id="nick" maxlength="20" placeholder="مثال: نجمة_الصباح" autocomplete="off">
+<label for="school">اسم مدرستك</label><input id="school" maxlength="40" placeholder="اكتبيه مثل ما تكتبه زميلاتك" autocomplete="off">
+<p class="s" style="margin-top:8px">البلاغات تظهر فقط لطالبات نفس المدرسة، ويظهر اسمك المستعار فقط، ولا نعرض اسم حسابك ولا بريدك.</p><p class="err">${esc(ui.err)}</p><button class="btn" data-a="setup">ابدئي</button>`;restore(keep,fo);return}
+  nav.hidden=false;nav.innerHTML=[['home','🏠','الرئيسية'],['lf','🔍','المفقودات'],['chat','💬','الدردشة'],['me','👤','حسابي']].map(([k,i,t])=>`<button data-a="tab" data-v="${k}" class="${ui.tab===k?'on':''}"><b>${i}</b>${t}</button>`).join('');
+  ({home:vHome,lf:vLF,chat:vChat,me:vMe})[ui.tab](m);
+  if(ui.err){m.insertAdjacentHTML('afterbegin',`<p class="err">${esc(ui.err)}</p>`);ui.err=''}
+  restore(keep,fo)}
+function restore(k,fo){Object.keys(k).forEach(i=>{const e=document.getElementById(i);if(e)e.value=k[i]});if(fo){const e=document.getElementById(fo);if(e)e.focus()}}
+function vHome(m){const op=mine().filter(r=>r.status==='open');const mm=op.reduce((n,r)=>n+matches(r).length,0);const f=others().filter(r=>r.kind==='found').slice(0,3);
+  m.innerHTML=`<div class="hero"><h1>أهلاً ${esc(me.nick)}</h1><p>${esc(me.school)}</p></div>
+${mm?`<div class="card" style="background:var(--tealbg);border:0"><b>لقينا ${mm} ${mm>2?'تطابقات':'تطابق'} لبلاغاتك</b><p class="s">افتحي صفحة المفقودات لتشوفين التفاصيل وتتواصلين.</p></div>`:''}
+<div class="qa"><button style="background:var(--lav);color:var(--ink)" data-a="go" data-v="lost">😟<br>فقدت غرضاً</button><button style="background:var(--tealbg);color:var(--teal)" data-a="go" data-v="found">🙌<br>لقيت غرضاً</button></div>
+<h2>آخر المعثورات في مدرستك</h2>${f.map(r=>itemRow(r)).join('')||'<div class="empty">ما فيه معثورات حالياً</div>'}`}
+function vLF(m){const L=ui.mode==='lost';const my=mine().filter(r=>r.status==='open'&&r.kind===ui.mode);
+  m.innerHTML=`<h1>المفقودات والمعثورات</h1><div class="seg"><button data-a="mode" data-v="lost" class="${L?'on':''}">فقدت غرضاً</button><button data-a="mode" data-v="found" class="${!L?'on':''}">لقيت غرضاً</button></div>
+<div class="card"><label style="margin-top:0" for="ty">نوع الغرض (اكتبيه بكلماتك)</label><input id="ty" list="dt" maxlength="40" placeholder="مثال: قارورة ماء" autocomplete="off">
+<div class="row"><div><label for="co">اللون</label><input id="co" maxlength="30" placeholder="مثال: أخضر فاتح" autocomplete="off"></div><div><label for="pl">${L?'مكان الفقد':'مكان العثور'}</label><input id="pl" list="dp" maxlength="40" placeholder="مثال: المقصف" autocomplete="off"></div></div>
+<label for="de">وصف الغرض</label><textarea id="de" rows="3" maxlength="200" placeholder="أي تفاصيل تميزه: ملصق، علامة، ماركة، مكتوب عليه..."></textarea>
+<button class="btn ${L?'':'t'}" style="margin-top:12px" data-a="report">${L?'سجلي الغرض المفقود':'سجلي الغرض المعثور'}</button></div>
+${my.map(r=>{const x=matches(r);return`<h2>${esc(r.type)} · ${esc(r.color)}</h2>${x.length?x.map(({x,s})=>itemRow(x,`<p class="score">نسبة التطابق ${s}%</p><button class="btn sm t" data-a="contact" data-v="${esc(x.uid)}" data-i="${esc(x.id)}" data-r="${esc(r.id)}" data-n="${esc(x.nick)}" style="margin-top:8px">تواصلي مع ${esc(x.nick)}</button>`)).join(''):'<div class="empty" style="padding:8px">ما فيه تطابقات حالياً، بتظهر هنا أول ما يوصل بلاغ مشابه</div>'}`}).join('')}`}
+function vChat(m){
+  const c=ui.peer&&chatOf(ui.peer);
+  if(c){m.style.padding='12px 16px';
+    m.innerHTML=`<div class="chat"><div class="row" style="flex:none;margin-bottom:6px"><button class="btn o sm" style="flex:none" data-a="back">رجوع</button><b>${esc(c.names[ui.peer])}</b><button class="btn t sm" style="flex:none" data-a="done">تم الاستلام</button></div>
+<div class="msgs" id="ms">${M.map(x=>`<div class="m ${x.from===uid?'me':'them'}">${esc(x.text)}</div>`).join('')}</div>
+<p class="s" style="flex:none">اقترحي مكان اللقاء، أو اكتبي أي مكان آخر في الرسالة:</p><div class="chips">${PLACES.map(p=>`<button data-a="place" data-v="${p}">${p}</button>`).join('')}</div>
+<div class="send"><input id="mi" placeholder="اكتبي رسالتك" autocomplete="off"><button class="btn" data-a="send">إرسال</button></div></div>`;const e=$('#ms');e.scrollTop=e.scrollHeight;return}
+  const cs=[...C].sort((a,b)=>(b.updated&&b.updated.toMillis?b.updated.toMillis():Date.now())-(a.updated&&a.updated.toMillis?a.updated.toMillis():Date.now()));
+  m.innerHTML=`<h1>الدردشة</h1><p class="s" style="margin-bottom:12px">محادثاتك خاصة بينك وبين الطرف الثاني. التسليم يكون بإشراف الإدارة.</p>${cs.map(c=>{const p=c.members.find(x=>x!==uid);return`<div class="card item" data-a="open" data-v="${esc(p)}" style="cursor:pointer" tabindex="0"><div class="ico">💬</div><div style="min-width:0"><b>${esc(c.names&&c.names[p])}</b><p class="s" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.last)}</p></div></div>`}).join('')||'<div class="empty">ما عندك محادثات بعد.<br>سجلي بلاغاً وتواصلي مع صاحبة البلاغ المتطابق.</div>'}`}
+function vMe(m){const my=mine();
+  m.innerHTML=`<div class="card item"><div class="ico">👤</div><div><b>${esc(me.nick)}</b><p class="s">🏫 ${esc(me.school)}</p></div></div>
+<h2>بلاغاتي</h2>${my.map(r=>itemRow(r,`<p style="margin-top:6px">${r.status==='done'?'<span class="tag d">تم الاسترجاع</span>':`<button class="btn o sm" data-a="rec" data-v="${esc(r.id)}">تم الاسترجاع</button> `}<button class="btn o sm" data-a="del" data-v="${esc(r.id)}">حذف</button></p>`)).join('')||'<div class="empty">ما سجلتِ بلاغات بعد</div>'}
+<button class="btn o" style="margin-top:14px" data-a="out">تسجيل الخروج</button>`}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+  if(a==='login')loginWith(v);
+  else if(a==='setup'){const n=$('#nick').value.trim(),s=$('#school').value.trim();if(n.length<2||s.length<2){ui.err='اكتبي الاسم المستعار واسم المدرسة';render();return}
+    try{me={nick:n,school:s,schoolKey:nz(s)};await setDoc(doc(db,'users',uid),me);startSubs()}catch(x){ui.err='تعذر الحفظ';render()}}
+  else if(a==='tab'){ui.tab=v;ui.peer=null;if(unsubM){unsubM();unsubM=null}render()}
+  else if(a==='go'){ui.tab='lf';ui.mode=v;render()}
+  else if(a==='mode'){ui.mode=v;render()}
+  else if(a==='report'){const g=i=>$('#'+i).value.trim();if(!g('ty')||!g('co')||!g('pl')||g('de').length<3){ui.err='عبي كل الحقول: النوع واللون والمكان والوصف';render();return}
+    const d={uid,nick:me.nick,school:me.school,schoolKey:me.schoolKey,kind:ui.mode,type:g('ty'),color:g('co'),place:g('pl'),desc:g('de'),status:'open',ts:serverTimestamp()};
+    ['ty','co','pl','de'].forEach(i=>$('#'+i).value='');
+    try{await addDoc(collection(db,'reports'),d)}catch(x){ui.err='تعذر حفظ البلاغ';render()}}
+  else if(a==='contact'){const p=v,x=R.find(o=>o.id===b.dataset.i),r=R.find(o=>o.id===b.dataset.r);if(!x||!r)return;ui.tab='chat';
+    const names={[uid]:me.nick,[p]:b.dataset.n},rids={[uid]:r.id,[p]:x.id};
+    await send(p,r.kind==='lost'?'السلام عليكم، أظن الغرض اللي لقيتيه ('+x.type+' '+x.color+') هو غرضي. ممكن نتأكد؟':'السلام عليكم، أنا لقيت غرضاً يشبه اللي فقدتيه ('+r.type+' '+r.color+').',{names,rids});openChat(p)}
+  else if(a==='open')openChat(v);
+  else if(a==='back'){ui.peer=null;if(unsubM){unsubM();unsubM=null}render()}
+  else if(a==='send'){const i=$('#mi'),t=i.value.trim();if(!t)return;i.value='';send(ui.peer,t,{})}
+  else if(a==='place')send(ui.peer,'نلتقي في '+v+' في الفسحة، تناسبك؟',{});
+  else if(a==='done'){const c=chatOf(ui.peer),rid=c&&c.rids&&c.rids[uid];if(rid){try{await updateDoc(doc(db,'reports',rid),{status:'done'})}catch(x){}}send(ui.peer,'✅ تم الاستلام، شكراً لك!',{})}
+  else if(a==='rec')updateDoc(doc(db,'reports',v),{status:'done'}).catch(()=>{ui.err='تعذر التحديث';render()});
+  else if(a==='del'){if(confirm('تأكدين من حذف البلاغ؟'))deleteDoc(doc(db,'reports',v)).catch(()=>{ui.err='تعذر الحذف';render()})}
+  else if(a==='out')signOut(auth)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mi')document.querySelector('[data-a=send]').click();if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.a==='open')e.target.click()});
+</script>
+</body>
+</html>
